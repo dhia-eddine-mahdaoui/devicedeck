@@ -29,6 +29,12 @@ Download the file for your computer from **[Releases](../../releases/latest)**:
 | macOS, Intel | `DeviceDeck_x.y.z_x64.dmg` |
 | Linux | `.deb`, `.rpm` or `.AppImage` |
 
+On macOS you can also install it with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask dhia-eddine-mahdaoui/tap/devicedeck
+```
+
 > [!NOTE]
 > The installers are not code-signed yet. **Windows:** on the SmartScreen warning, click **More info** → **Run anyway**. **macOS:** if it says the app "is damaged", run `xattr -cr /Applications/DeviceDeck.app` once.
 
