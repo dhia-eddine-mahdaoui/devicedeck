@@ -277,8 +277,13 @@ fn device_arg(default: &str) -> Value {
     json!({ "type": "string", "description": format!("{DEVICE_RULE}, otherwise {default}.") })
 }
 
+fn hints(read_only: bool, destructive: bool, idempotent: bool, open_world: bool) -> Value {
+    json!({ "readOnlyHint": read_only, "destructiveHint": destructive,
+            "idempotentHint": idempotent, "openWorldHint": open_world })
+}
+
 fn read_only() -> Value {
-    json!({ "readOnlyHint": true, "openWorldHint": false })
+    hints(true, false, true, false)
 }
 
 fn tools() -> Value {
@@ -312,6 +317,7 @@ system versions, e.g. iOS '17' or Android '14' (default: the latest; leave the b
 'pixel-8::14'). A custom size is 'custom:WIDTHxHEIGHT[:system[:kind[:version]]]' (system: windows, macos, linux, \
 chromeos, android, ios, ipados; kind: phone, tablet, laptop, desktop).\n\
 Example: set_devices { \"devices\": [\"iphone-15:chrome\", \"pixel-8::14\", \"ipad-air:safari:17\", \"windows-laptop:edge:10\", \"custom:1280x800:windows:laptop\"] }",
+          "annotations": hints(false, false, true, false),
           "inputSchema": { "type": "object", "properties": {
               "devices": { "type": "array", "minItems": 1, "items": { "type": "string" },
                            "description": "e.g. [\"iphone-15:safari\", \"galaxy-s24:samsung\", \"custom:390x844:ios:phone\"]" } },
@@ -323,6 +329,7 @@ asks the site itself, so servers that pick a page per device (App Store vs Googl
 answer differently per device: the result lists where each device ended up. Accepts 'example.com', \
 'localhost:3000', full URLs and file:/// addresses.\n\
 Example: navigate { \"url\": \"localhost:5173/pricing\" }",
+          "annotations": hints(false, false, true, true),
           "inputSchema": { "type": "object", "properties": {
               "url": { "type": "string", "description": "e.g. 'https://example.com/page' or 'localhost:3000'" },
               "timeout_ms": { "type": "integer", "minimum": 1000, "maximum": 60000, "description": "How long to wait for loading (default 15000)." } },
@@ -330,6 +337,7 @@ Example: navigate { \"url\": \"localhost:5173/pricing\" }",
         { "name": "reload",
           "description": "Reload the page in the devices and wait until they have loaded. Without `device`: every device \
 (only the focused one in Focus layout).\nExample: reload { \"device\": \"iphone-15\" }",
+          "annotations": hints(false, false, true, true),
           "inputSchema": { "type": "object", "properties": { "device": device_arg("every device") } } },
         { "name": "screenshot",
           "description": "PNG screenshot(s), at most 1000px wide, each preceded by a text line naming the device, browser and \
@@ -348,6 +356,7 @@ Example: read_page {}  ·  read_page { \"device\": \"all\" }",
         { "name": "click",
           "description": "Scroll the first element matching a CSS selector into view and click it. Reports per device \
 'clicked' or 'not found'.\nExample: click { \"selector\": \"button[type=submit]\" }  ·  click { \"selector\": \"nav a[href='/pricing']\", \"device\": \"iphone-15\" }",
+          "annotations": hints(false, true, false, true),
           "inputSchema": { "type": "object", "properties": {
               "selector": { "type": "string", "description": "CSS selector, e.g. '#menu-toggle' or 'a[href=\"/login\"]'" },
               "device": device_arg("every device") },
@@ -356,6 +365,7 @@ Example: read_page {}  ·  read_page { \"device\": \"all\" }",
           "description": "Set the value of the input/textarea matching a CSS selector and fire input and change events \
 (replaces the current value). Reports per device 'typed' or 'not found'.\n\
 Example: type_text { \"selector\": \"input[name=email]\", \"text\": \"test@example.com\" }",
+          "annotations": hints(false, false, true, false),
           "inputSchema": { "type": "object", "properties": {
               "selector": { "type": "string", "description": "CSS selector of the field" },
               "text": { "type": "string", "description": "The new value" },
@@ -370,6 +380,7 @@ Result: for one device the JSON value itself (undefined becomes null); for sever
 reported as an error with the message.\n\
 Examples: run_script { \"code\": \"document.querySelectorAll('img:not([alt])').length\" }  ·  \
 run_script { \"device\": \"all\", \"code\": \"const r = document.querySelector('header').getBoundingClientRect(); return { h: r.height, w: r.width };\" }",
+          "annotations": hints(false, true, false, true),
           "inputSchema": { "type": "object", "properties": {
               "device": device_arg("the first device"),
               "code": { "type": "string", "description": "JavaScript function body or a single expression" },
