@@ -35,6 +35,13 @@ On macOS you can also install it with [Homebrew](https://brew.sh):
 brew install --cask dhia-eddine-mahdaoui/tap/devicedeck
 ```
 
+On Windows, with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add dhia https://github.com/dhia-eddine-mahdaoui/scoop-bucket
+scoop install dhia/devicedeck
+```
+
 > [!NOTE]
 > The installers are not code-signed yet. **Windows:** on the SmartScreen warning, click **More info** → **Run anyway**. **macOS:** if it says the app "is damaged", run `xattr -cr /Applications/DeviceDeck.app` once.
 
