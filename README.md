@@ -35,7 +35,13 @@ On macOS you can also install it with [Homebrew](https://brew.sh):
 brew install --cask dhia-eddine-mahdaoui/tap/devicedeck
 ```
 
-On Windows, with [Scoop](https://scoop.sh):
+On Windows, with [winget](https://learn.microsoft.com/windows/package-manager/winget/):
+
+```powershell
+winget install DhiaMahdaoui.DeviceDeck
+```
+
+Or with [Scoop](https://scoop.sh):
 
 ```powershell
 scoop bucket add dhia https://github.com/dhia-eddine-mahdaoui/scoop-bucket
