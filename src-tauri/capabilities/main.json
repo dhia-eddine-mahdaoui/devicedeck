@@ -30,6 +30,10 @@
     "allow-pane-raise",
     "allow-save-screenshot",
     "allow-open-path",
+    "allow-app-info",
+    "allow-open-shots-dir",
+    "allow-open-url",
+    "allow-clear-browsing-data",
     "allow-mcp-reply",
     "updater:default",
     "process:allow-restart"

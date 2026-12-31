@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-shots-dir"
+description = "Enables the open_shots_dir command without any pre-configured scope."
+commands.allow = ["open_shots_dir"]
+
+[[permission]]
+identifier = "deny-open-shots-dir"
+description = "Denies the open_shots_dir command without any pre-configured scope."
+commands.deny = ["open_shots_dir"]

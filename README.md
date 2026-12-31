@@ -55,7 +55,7 @@ The full set of faking powers (request headers, client hints, device-shaped scre
 
 ## Features
 
-- **Many devices side by side** — 24 built-in phones, tablets, laptops and desktops, or any custom size. Rotate, resize, and switch between Row, Grid, Focus and Free layouts.
+- **Many devices side by side** — 24 built-in phones, tablets, laptops and desktops, or any custom size. Rotate, resize, and switch between Row, Focus and Free layouts.
 - **Real device identity** — pick the browser (Safari, Chrome, Firefox, Edge, Samsung Internet) and system version (iOS 16–27, Android 12–17, macOS 13–27, Windows 10–11) per device.
 - **True screen shapes** — rounded corners and the Dynamic Island or punch-hole camera, at their real size and place.
 - **Everything in sync** — scrolling, clicks and typing are mirrored on every device.

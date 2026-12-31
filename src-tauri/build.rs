@@ -14,6 +14,10 @@ fn main() {
             "pane_raise",
             "save_screenshot",
             "open_path",
+            "app_info",
+            "open_shots_dir",
+            "open_url",
+            "clear_browsing_data",
             "mcp_reply",
         ])),
     )
