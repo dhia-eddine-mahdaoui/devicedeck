@@ -780,6 +780,7 @@ html.desktop .toast { top: 10px; bottom: auto; transform: translate(-50%, -6px);
 html.desktop .toast.show { transform: translate(-50%, 0); }
 html.desktop .screen { background: var(--bg-0); }
 html:not(.desktop) .desktop-only { display: none !important; }
+html.store .not-store, html:not(.store) .store-only { display: none !important; }
 html.desktop .web-only { display: none !important; }
 
 /* ---------- free layout: panels placed and sized by hand ---------- */

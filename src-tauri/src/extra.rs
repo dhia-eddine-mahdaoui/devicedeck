@@ -19,6 +19,38 @@ fn mcp_port() -> u16 {
     std::env::var("DEVICEDECK_MCP_PORT").ok().and_then(|v| v.trim().parse().ok()).unwrap_or(MCP_PORT)
 }
 
+/* ------------------------------------------------------------------ Microsoft Store */
+
+/// The package family name when this copy was installed from the Microsoft Store (MSIX), else None.
+#[cfg(windows)]
+fn store_family() -> Option<String> {
+    use windows::core::PWSTR;
+    use windows::Win32::Foundation::ERROR_SUCCESS;
+    use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFamilyName;
+    let mut buf = [0u16; 256];
+    let mut len = buf.len() as u32;
+    let r = unsafe { GetCurrentPackageFamilyName(&mut len, Some(PWSTR(buf.as_mut_ptr()))) };
+    (r == ERROR_SUCCESS && len > 1).then(|| String::from_utf16_lossy(&buf[..len as usize - 1]))
+}
+
+/// The Store updates its apps itself, so that copy must not look for updates on GitHub.
+fn from_store() -> bool {
+    #[cfg(windows)]
+    return store_family().is_some();
+    #[cfg(not(windows))]
+    false
+}
+
+/// Gives the Store copy its own browser profile, so it never shares files with an installed copy
+/// and Windows removes everything when it is uninstalled. Call before any view is created.
+pub fn use_store_profile() {
+    #[cfg(windows)]
+    if let (Some(family), Ok(local)) = (store_family(), std::env::var("LOCALAPPDATA")) {
+        let dir = std::path::Path::new(&local).join("Packages").join(family).join("LocalState").join("WebView");
+        std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", dir);
+    }
+}
+
 /* ------------------------------------------------------------------ DevTools protocol */
 
 #[cfg(windows)]
@@ -142,6 +174,7 @@ pub fn app_info(app: AppHandle) -> Value {
         "version": env!("CARGO_PKG_VERSION"),
         "os": std::env::consts::OS,
         "arch": std::env::consts::ARCH,
+        "store": from_store(),
         "mcpRunning": MCP_LISTENING.load(Ordering::Relaxed),
         "mcpUrl": format!("http://127.0.0.1:{port}/mcp"),
         "screenshotsDir": shots_dir(&app).map(|d| d.to_string_lossy().to_string()).unwrap_or_default(),

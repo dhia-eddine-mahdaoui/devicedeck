@@ -12,6 +12,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: fine */ } },
 };
 const $ = (id) => document.getElementById(id);
+// Copies from the Microsoft Store are updated by the Store (settings.js sets this class).
+const fromStore = () => document.documentElement.classList.contains('store');
 
 /** What changed: the part of the release notes above the "---" line (the rest is the download table). */
 function changesOf(body) {
@@ -52,7 +54,7 @@ export function initUpdater({ openSettings, toast }) {
   }
 
   async function runCheck({ quiet }) {
-    if (busy) return;
+    if (busy || fromStore()) return;
     busy = true;
     $('update-check').disabled = true;
     if (!quiet) $('update-status').textContent = 'Checking for updates…';

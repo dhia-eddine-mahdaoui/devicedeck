@@ -328,6 +328,7 @@ fn dd_event(app: AppHandle, webview: Webview, payload: serde_json::Value) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    extra::use_store_profile();
     tauri::Builder::default()
         // Updates: checks the latest GitHub release, verifies its signature, installs and restarts.
         .plugin(tauri_plugin_updater::Builder::new().build())

@@ -180,7 +180,7 @@
         <div class="set-layout">
           <nav class="set-nav" id="set-nav" aria-label="Settings sections">
             <button type="button" data-sec="general" class="on">General</button>
-            <button type="button" data-sec="updates" class="desktop-only">Updates<i class="update-dot" hidden></i></button>
+            <button type="button" data-sec="updates" class="desktop-only not-store">Updates<i class="update-dot" hidden></i></button>
             <button type="button" data-sec="data">Privacy &amp; data</button>
             <button type="button" data-sec="keys">Shortcuts</button>
             <button type="button" data-sec="about">About</button>
@@ -270,7 +270,7 @@
                 <div><b>Reset DeviceDeck</b><span>Closes all tabs and brings back the default devices, layout and settings.</span></div>
                 <div class="set-ctl"><button type="button" class="btn danger" id="set-reset">Reset</button></div>
               </div>
-              <p class="muted small">DeviceDeck has no account and collects nothing about you. The only thing it fetches by itself is the update check from GitHub.</p>
+              <p class="muted small">DeviceDeck has no account and collects nothing about you. <span class="not-store">The only thing it fetches by itself is the update check from GitHub.</span><span class="store-only">Updates come from the Microsoft Store.</span></p>
             </section>
 
             <section data-sec="keys" hidden>

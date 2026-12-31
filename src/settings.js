@@ -44,6 +44,7 @@ export function initSettings(ctx) {
   async function refreshInfo() {
     if (DESKTOP) {
       try { info = { ...info, ...(await invoke('app_info')) }; } catch { /* keep the defaults */ }
+      document.documentElement.classList.toggle('store', !!info.store);
     }
     $('set-version').textContent = info.version;
     $('set-system').textContent = systemText();

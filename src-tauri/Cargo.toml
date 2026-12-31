@@ -1,6 +1,6 @@
 [package]
 name = "devicedeck"
-version = "1.3.0"
+version = "1.3.1"
 description = "See and test websites as any phone, tablet or computer"
 edition = "2021"
 authors = ["Dhia Mahdaoui"]
@@ -24,7 +24,7 @@ tokio = { version = "1", features = ["sync", "time"] }
 
 [target.'cfg(windows)'.dependencies]
 webview2-com = "0.39"
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"] }
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_Storage_Packaging_Appx"] }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-process = "2"
