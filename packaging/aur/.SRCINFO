@@ -1,6 +1,6 @@
 pkgbase = devicedeck-bin
 	pkgdesc = Test websites as any phone, tablet or computer, side by side, with a local MCP server for AI assistants
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/dhia-eddine-mahdaoui/devicedeck
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = devicedeck-bin
 	depends = webkit2gtk-4.1
 	provides = devicedeck
 	conflicts = devicedeck
-	noextract = DeviceDeck_1.3.0_amd64.deb
+	noextract = DeviceDeck_1.3.1_amd64.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/dhia-eddine-mahdaoui/devicedeck/releases/download/v1.3.0/DeviceDeck_1.3.0_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/dhia-eddine-mahdaoui/devicedeck/v1.3.0/LICENSE
-	sha256sums = 6aca808d836d94aea1461764c398874729b3a6f751ea7fbbcb86007231804184
+	source = https://github.com/dhia-eddine-mahdaoui/devicedeck/releases/download/v1.3.1/DeviceDeck_1.3.1_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/dhia-eddine-mahdaoui/devicedeck/v1.3.1/LICENSE
+	sha256sums = 4670157462d75ce68ce56d2a335dfe3d1e5d652c26ef29228094eb62c2dfe9ce
 	sha256sums = SKIP
 
 pkgname = devicedeck-bin
